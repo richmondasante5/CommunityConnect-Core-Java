@@ -24,4 +24,14 @@ public abstract class CommunityItem {
         return description;
     }
 
+    //Setter methods helps edit/change the values of the community items
+    public void setTitle(String title){
+        this.title=title;
+    }
+
+    //Setter methods helps edit/change the values of the community items
+    public void setDescription(String description){
+        this.description=description;
+    }
+
 }
