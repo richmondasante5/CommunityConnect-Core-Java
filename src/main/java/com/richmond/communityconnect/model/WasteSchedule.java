@@ -7,7 +7,7 @@ public class WasteSchedule extends CommunityItem{
     private LocalDate collectionDate;//garbage collection date
 
 
-    //constructor with inherited fields as argument. Super passes the inherited fields to the parent constructor
+    //constructor with inherited fields as argument. Super passes the inherited fields of the parent class
     public WasteSchedule(long id, String title, String description, LocalDate collectionDate) {
         super(id, title, description);
         this.collectionDate = collectionDate;
