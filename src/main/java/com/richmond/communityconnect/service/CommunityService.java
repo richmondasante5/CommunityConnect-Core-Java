@@ -7,6 +7,10 @@ import java.util.*;
 public class CommunityService {
     private List<CommunityItem> communityItems = new ArrayList<>(); // list to hold the community items while the app is running
 
+    public CommunityService(List<CommunityItem> communityItems) {
+        this.communityItems = communityItems;
+    }
+
     //the logics for performing various operations of the app: help us add items, view items, sort items, etc
 
     //adding a community item we receive to the items list
