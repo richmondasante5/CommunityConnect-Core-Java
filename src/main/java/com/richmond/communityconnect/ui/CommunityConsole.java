@@ -62,15 +62,136 @@ public class CommunityConsole {
             switch (choice) {
                 case 1 -> addCommunityItem();
                 case 2 -> viewItemsByCategory();
-                case 3 -> System.out.println("Search Items");
-                case 4 -> System.out.println("Edit Item");
-                case 5 -> System.out.println("Remove Item");
-                case 6 -> System.out.println("View Alerts & Reminders");
+                case 3 -> searchItems();
+                case 4 -> editItem();
+                case 5 -> removeItem();
+                case 6 -> viewAlertsAndReminders();
                 case 7 -> System.out.println("Generate Report");
                 case 8 -> running = false;
             }
         }
 
+    }
+
+    /// Displays alerts and reminders for events and waste collection schedules
+    private void viewAlertsAndReminders() {
+
+        // Retrieve all existing community items
+        List<CommunityItem> communityItems = communityService.getCommunityItems();
+
+        boolean alertFound = false;
+
+        // Check each item and generate an alert for date-sensitive categories
+        for (CommunityItem item : communityItems) {
+
+            if (item instanceof Event event) {
+                System.out.println(alertService.getEventAlert(event));
+                alertFound = true;
+
+            } else if (item instanceof WasteSchedule wasteSchedule) {
+                String alert = alertService.wasteCollectionAlert(wasteSchedule);
+
+                // Past waste schedules return null, so only display active alerts
+                if (alert != null) {
+                    System.out.println(alert);
+                    alertFound = true;
+                }
+            }
+        }
+
+        // Display a message when there are no current alerts
+        if (!alertFound) {
+            System.out.println("No alerts or reminders available.");
+        }
+    }
+
+    /// Removes an existing community item using its ID after user confirmation
+    private void removeItem() {
+
+        // Collect the ID of the community item the user wants to remove
+        String idInput = readRequiredInput("Enter the ID of the item you want to remove: ");
+
+        long itemId;
+        try {
+            itemId = Long.parseLong(idInput);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid ID. Please enter a valid number.");
+            return;
+        }
+
+        // Check that the community item exists before attempting removal
+        CommunityItem existingItem = communityService.getCommunityItemById(itemId);
+
+        if (existingItem == null) {
+            System.out.println("Community item not found.");
+            return;
+        }
+
+        // Confirm the removal before deleting the item
+        String confirmation = readRequiredInput("Are you sure you want to remove this item? (Y/N): ");
+
+        if (!confirmation.equalsIgnoreCase("Y")) {
+            System.out.println("Removal cancelled.");
+            return;
+        }
+
+        // Remove the selected community item
+        communityService.deleteCommunityItemById(itemId);
+
+        System.out.println("Community item removed successfully.");
+    }
+
+    /// Edits the title and description of an existing community item using its ID
+    private void editItem() {
+
+        // Collect the ID of the community item the user wants to edit
+        String idInput = readRequiredInput("Enter the ID of the item you want to edit: ");
+
+        long itemId;
+        try {
+            itemId = Long.parseLong(idInput);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid ID. Please enter a valid number.");
+            return;
+        }
+
+        // Check that the community item exists
+        CommunityItem existingItem = communityService.getCommunityItemById(itemId);
+
+        if (existingItem == null) {
+            System.out.println("Community item not found.");
+            return;
+        }
+
+        // Collect the updated information
+        String newTitle = readRequiredInput("Enter the new title: ");
+        String newDescription = readRequiredInput("Enter the new description: ");
+
+        // Update the community item
+        communityService.editCommunityItemById(itemId, newTitle, newDescription);
+
+        System.out.println("Community item updated successfully.");
+    }
+
+    ///Searching item
+    private void searchItems() {
+
+        // Collect and validate the keyword used to search community items
+        String keyword = readRequiredInput("Enter a keyword to search: ");
+
+        // Search for community items that contain the entered keyword
+        List<CommunityItem> searchResults = communityService.searchCommunityItems(keyword);
+
+        // Stop if no matching community items are found
+        if (searchResults.isEmpty()) {
+            System.out.println("No matching community items found.");
+            return;
+        }
+
+        // Display all community items that match the search
+        for (CommunityItem item : searchResults) {
+            System.out.println(item);
+        }
     }
 
     ///adding community item
