@@ -1,9 +1,15 @@
 package com.richmond.communityconnect.ui;
 
+import com.richmond.communityconnect.model.Announcement;
+import com.richmond.communityconnect.model.Contact;
+import com.richmond.communityconnect.model.Event;
+import com.richmond.communityconnect.model.WasteSchedule;
 import com.richmond.communityconnect.repository.JsonCommunityRepository;
 import com.richmond.communityconnect.service.AlertService;
 import com.richmond.communityconnect.service.CommunityService;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.Scanner;
 
 public class CommunityConsole {
@@ -71,6 +77,7 @@ public class CommunityConsole {
 
     }
 
+    ///adding community item
     private void addCommunityItem() {
         System.out.println("Choose an item type: ");
         System.out.println("1. Announcement");
@@ -82,13 +89,131 @@ public class CommunityConsole {
 
         //verifying selection using switch statement
         switch (itemCategory){
-            case "1" -> System.out.println("Announcement");
-            case "2" -> System.out.println("Contact");
-            case "3" -> System.out.println("Event");
-            case "4" -> System.out.println("Waste Schedule");
+
+            case "1" -> {
+                // Generate a unique ID and collect required announcement details
+                long itemId = communityService.generateId();
+
+                String title = readRequiredInput("Enter announcement title: ");
+                String description = readRequiredInput("Enter announcement description: ");
+                LocalDate datePosted = LocalDate.now();
+
+                // Collect the poster's contact details
+                String contactName = readRequiredInput("Enter poster name: ");
+                String phoneNumber = readRequiredInput("Enter poster phone number: ");
+                String email = readRequiredInput("Enter poster email: ");
+                String address = readRequiredInput("Enter poster address: ");
+
+                // Create the poster contact required by the Announcement
+                long posterId = communityService.generateId();
+                Contact postedBy = new Contact(posterId, "Announcement Poster", "Contact details for announcement poster", contactName, phoneNumber, email, address);
+
+                // Create and add the announcement
+                Announcement announcement = new Announcement(itemId, title, description, datePosted, postedBy);
+
+                communityService.addCommunityItem(announcement);
+
+                System.out.println("Announcement added successfully.");
+            }
+
+            case "2" -> {
+                // Generate a unique ID and collect required contact details
+                long itemId = communityService.generateId();
+
+                String title = readRequiredInput("Enter contact title: ");
+                String description = readRequiredInput("Enter contact description: ");
+                String contactName = readRequiredInput("Enter contact name: ");
+                String phoneNumber = readRequiredInput("Enter phone number: ");
+                String email = readRequiredInput("Enter email: ");
+                String address = readRequiredInput("Enter address: ");
+
+                // Create and add the contact
+                Contact contact = new Contact(
+                        itemId,
+                        title,
+                        description,
+                        contactName,
+                        phoneNumber,
+                        email,
+                        address
+                );
+
+                communityService.addCommunityItem(contact);
+
+                System.out.println("Contact added successfully.");
+            }
+            case "3" -> {
+                // Generate a unique ID and collect required event details
+                long itemId = communityService.generateId();
+
+                String title = readRequiredInput("Enter event title: ");
+                String description = readRequiredInput("Enter event description: ");
+                String eventLocation = readRequiredInput("Enter event location: ");
+
+                LocalDate eventDate = LocalDate.parse(
+                        readRequiredInput("Enter event date (yyyy-MM-dd): ")
+                );
+
+                LocalTime eventStartTime = LocalTime.parse(
+                        readRequiredInput("Enter start time (HH:mm): ")
+                );
+
+                LocalTime eventEndTime = LocalTime.parse(
+                        readRequiredInput("Enter end time (HH:mm): ")
+                );
+
+                // Create and add the event
+                Event event = new Event(
+                        itemId,
+                        title,
+                        description,
+                        eventLocation,
+                        eventDate,
+                        eventStartTime,
+                        eventEndTime
+                );
+
+                communityService.addCommunityItem(event);
+
+                System.out.println("Event added successfully.");
+            }
+            case "4" -> {
+                // Generate a unique ID and collect required waste schedule details
+                long itemId = communityService.generateId();
+
+                String title = "Waste Collection";
+                String description = "Please sort and separate all waste using the appropriate bags or containers and place them " +
+                        "by the roadside before 10:00 AM.";
+
+                // Collect and convert the collection date from text to LocalDate
+                LocalDate collectionDate = LocalDate.parse(readRequiredInput("Enter collection date (yyyy-MM-dd): "));
+
+                // Create and add the waste schedule
+                WasteSchedule wasteSchedule = new WasteSchedule(itemId, title, description, collectionDate);
+                communityService.addCommunityItem(wasteSchedule);
+
+                System.out.println("Waste schedule added successfully.");
+            }
             default -> System.out.println("Invalid item type. Please choose an option from 1 to 4.");
         }
 
+    }
 
+    /// Reads required text input and keeps prompting until a valid value is entered
+    private String readRequiredInput(String prompt) {
+        String validatedInput;
+
+        /// Ask at least once and repeat while the user enters an empty value
+        do {
+            System.out.print(prompt);
+            validatedInput = scanner.nextLine().trim();
+
+            if (validatedInput.isEmpty()) {
+                System.out.println("This field is required. Please try again.");
+            }
+
+        } while (validatedInput.isEmpty());
+
+        return validatedInput;
     }
 }

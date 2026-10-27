@@ -14,20 +14,20 @@ public class CommunityService {
     //the logics for performing various operations of the app: help us add items, view items, sort items, etc
 
     //adding a community item we receive to the items list
-    public void addCommunityItem(CommunityItem communityItem){
+    public void addCommunityItem(CommunityItem communityItem) {
         communityItems.add(communityItem);
     }
 
     // Returning all community items
-    public List<CommunityItem> getCommunityItems(){
-       return communityItems;
+    public List<CommunityItem> getCommunityItems() {
+        return communityItems;
     }
 
     //searching community items
-    public List<CommunityItem> searchCommunityItems(String keyword){
+    public List<CommunityItem> searchCommunityItems(String keyword) {
         List<CommunityItem> searchResults = new ArrayList<>(); //only items matching the keyword are displayed
 
-        for(CommunityItem communityItem : communityItems){
+        for (CommunityItem communityItem : communityItems) {
 
             //checking if the item contains the keyword
             if (communityItem.getTitle().toLowerCase().contains(keyword.toLowerCase()) || communityItem.getDescription().toLowerCase().contains(keyword.toLowerCase())) {
@@ -41,11 +41,11 @@ public class CommunityService {
     }
 
     //searching a specific communityItem by its ID
-    public CommunityItem getCommunityItemById(long id){
+    public CommunityItem getCommunityItemById(long id) {
 
-        for(CommunityItem communityItem: communityItems){
-           //if the ID matched any ID in the list, return id
-            if(communityItem.getId() == id){
+        for (CommunityItem communityItem : communityItems) {
+            //if the ID matched any ID in the list, return id
+            if (communityItem.getId() == id) {
                 return communityItem;
             }
         }
@@ -53,7 +53,7 @@ public class CommunityService {
     }
 
     //removing or deleting community items
-    public CommunityItem deleteCommunityItemById(long id){
+    public CommunityItem deleteCommunityItemById(long id) {
 
         //looping through the list to find the ID; Iterator is the best for looping and deleting at the same time
         Iterator<CommunityItem> iterator = communityItems.iterator();
@@ -71,11 +71,11 @@ public class CommunityService {
     }
 
     //Edit community items
-    public CommunityItem editCommunityItemById(long id,String title, String description){
+    public CommunityItem editCommunityItemById(long id, String title, String description) {
 
         //checking if the item ID exist in the list using for loop
-        for(CommunityItem communityItem: communityItems){
-            if(communityItem.getId() == id){
+        for (CommunityItem communityItem : communityItems) {
+            if (communityItem.getId() == id) {
 
                 //edit title and description if ID exist
                 communityItem.setTitle(title);
@@ -89,23 +89,23 @@ public class CommunityService {
     }
 
     //viewing item by category
-    public List<CommunityItem> viewItemByCategory(String itemCategoryName){
+    public List<CommunityItem> viewItemByCategory(String itemCategoryName) {
 
         List<CommunityItem> communityItemList = new ArrayList<>();//list holding empty list of community items
 
         //checking community item in community items list
-        for(CommunityItem communityItem: communityItems){
+        for (CommunityItem communityItem : communityItems) {
 
             //check of the item is instance of Community Item and matches the item category arg
-            if(communityItem instanceof Event && itemCategoryName.equalsIgnoreCase("Event")){
+            if (communityItem instanceof Event && itemCategoryName.equalsIgnoreCase("Event")) {
                 communityItemList.add(communityItem);
-            }else if(communityItem instanceof Contact && itemCategoryName.equalsIgnoreCase("Contact")){
+            } else if (communityItem instanceof Contact && itemCategoryName.equalsIgnoreCase("Contact")) {
                 communityItemList.add(communityItem);
-            }else if(communityItem instanceof Announcement && itemCategoryName.equalsIgnoreCase("Announcement")){
+            } else if (communityItem instanceof Announcement && itemCategoryName.equalsIgnoreCase("Announcement")) {
                 communityItemList.add(communityItem);
-            }else if(communityItem instanceof WasteSchedule && itemCategoryName.equalsIgnoreCase("WasteSchedule")){
+            } else if (communityItem instanceof WasteSchedule && itemCategoryName.equalsIgnoreCase("WasteSchedule")) {
                 communityItemList.add(communityItem);
-            }else{
+            } else {
                 System.out.println("Item cat not found!");
             }
 
@@ -120,8 +120,22 @@ public class CommunityService {
             return communityItemList;
         }
 
-
         return communityItems;
+    }
+
+    // Generate a unique ID for a new community item
+    public long generateId() {
+        long highestId = 0;
+
+        for (CommunityItem communityItem : communityItems) {
+            long currentId = communityItem.getId();
+
+            if (currentId > highestId) {
+                highestId = currentId;
+            }
+        }
+
+        return highestId + 1;
     }
 
 }
