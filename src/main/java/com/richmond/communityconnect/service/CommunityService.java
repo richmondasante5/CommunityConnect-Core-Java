@@ -23,7 +23,7 @@ public class CommunityService {
         return communityItems;
     }
 
-    //searching community items
+    ///searching community items
     public List<CommunityItem> searchCommunityItems(String keyword) {
         List<CommunityItem> searchResults = new ArrayList<>(); //only items matching the keyword are displayed
 
@@ -52,7 +52,7 @@ public class CommunityService {
         return null;
     }
 
-    //removing or deleting community items
+    /// removing or deleting community items
     public CommunityItem deleteCommunityItemById(long id) {
 
         //looping through the list to find the ID; Iterator is the best for looping and deleting at the same time
@@ -70,7 +70,7 @@ public class CommunityService {
         return null;
     }
 
-    //Edit community items
+    /// Edit community items
     public CommunityItem editCommunityItemById(long id, String title, String description) {
 
         //checking if the item ID exist in the list using for loop
@@ -88,7 +88,7 @@ public class CommunityService {
         return null;
     }
 
-    //viewing item by category
+    /// viewing item by category
     public List<CommunityItem> viewItemByCategory(String itemCategoryName) {
 
         List<CommunityItem> communityItemList = new ArrayList<>();//list holding empty list of community items
@@ -123,7 +123,7 @@ public class CommunityService {
         return communityItems;
     }
 
-    // Generate a unique ID for a new community item
+    /// Generate a unique ID for a new community item
     public long generateId() {
         long highestId = 0;
 
@@ -137,5 +137,8 @@ public class CommunityService {
 
         return highestId + 1;
     }
+
+
+
 
 }

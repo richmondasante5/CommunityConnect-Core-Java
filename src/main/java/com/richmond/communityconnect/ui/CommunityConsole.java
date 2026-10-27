@@ -1,15 +1,13 @@
 package com.richmond.communityconnect.ui;
 
-import com.richmond.communityconnect.model.Announcement;
-import com.richmond.communityconnect.model.Contact;
-import com.richmond.communityconnect.model.Event;
-import com.richmond.communityconnect.model.WasteSchedule;
+import com.richmond.communityconnect.model.*;
 import com.richmond.communityconnect.repository.JsonCommunityRepository;
 import com.richmond.communityconnect.service.AlertService;
 import com.richmond.communityconnect.service.CommunityService;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 import java.util.Scanner;
 
 public class CommunityConsole {
@@ -63,9 +61,7 @@ public class CommunityConsole {
             // Handle the selected menu option
             switch (choice) {
                 case 1 -> addCommunityItem();
-
-
-                case 2 -> System.out.println("View Items by Category");
+                case 2 -> viewItemsByCategory();
                 case 3 -> System.out.println("Search Items");
                 case 4 -> System.out.println("Edit Item");
                 case 5 -> System.out.println("Remove Item");
@@ -215,5 +211,45 @@ public class CommunityConsole {
         } while (validatedInput.isEmpty());
 
         return validatedInput;
+    }
+
+    ///View item by category-> case 2 from main menu
+    private void viewItemsByCategory() {
+
+        // Display the available community item categories
+        System.out.println("\nChoose a category:");
+        System.out.println("1. Announcement");
+        System.out.println("2. Contact");
+        System.out.println("3. Event");
+        System.out.println("4. Waste Schedule");
+
+        String categoryChoice = scanner.nextLine();
+        String category;
+
+        // Convert the user's menu choice into the category used by the service
+        switch (categoryChoice) {
+            case "1" -> category = "Announcement";
+            case "2" -> category = "Contact";
+            case "3" -> category = "Event";
+            case "4" -> category = "WasteSchedule";
+            default -> {
+                System.out.println("Invalid category. Please choose an option from 1 to 4.");
+                return;
+            }
+        }
+
+        // Retrieve all community items belonging to the selected category
+        List<CommunityItem> items = communityService.viewItemByCategory(category);
+
+        // Stop if there are no items available in the selected category
+        if (items.isEmpty()) {
+            System.out.println("No items found in this category.");
+            return;
+        }
+
+        // Display each item returned by the service
+        for (CommunityItem item : items) {
+            System.out.println(item);
+        }
     }
 }
