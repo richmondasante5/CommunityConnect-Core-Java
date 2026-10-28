@@ -24,4 +24,10 @@ public class Announcement extends CommunityItem{
         return postedBy;
     }
 
+    /// Returns the announcement details in a readable format
+    @Override
+    public String toString() {
+        return "ID: " + getId() + "\nTitle: " + getTitle() + "\nDescription: " + getDescription() + "\nDate Posted: " + datePosted + "\nPosted By: " + postedBy.getContactName();
+    }
+
 }

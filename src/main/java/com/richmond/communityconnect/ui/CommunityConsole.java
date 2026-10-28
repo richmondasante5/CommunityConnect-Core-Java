@@ -4,6 +4,7 @@ import com.richmond.communityconnect.model.*;
 import com.richmond.communityconnect.repository.JsonCommunityRepository;
 import com.richmond.communityconnect.service.AlertService;
 import com.richmond.communityconnect.service.CommunityService;
+import com.richmond.communityconnect.service.ReportService;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -16,12 +17,14 @@ public class CommunityConsole {
     private CommunityService communityService;
     private AlertService alertService;
     private JsonCommunityRepository repository;
+    private ReportService reportService;
     private Scanner scanner;
 
-    public CommunityConsole(CommunityService communityService, AlertService alertService, JsonCommunityRepository repository) {
+    public CommunityConsole(CommunityService communityService, AlertService alertService, JsonCommunityRepository repository, ReportService reportService) {
         this.communityService = communityService;
         this.alertService = alertService;
         this.repository = repository;
+        this.reportService = reportService;
         this.scanner = new Scanner(System.in);
     }
 
@@ -66,9 +69,33 @@ public class CommunityConsole {
                 case 4 -> editItem();
                 case 5 -> removeItem();
                 case 6 -> viewAlertsAndReminders();
-                case 7 -> System.out.println("Generate Report");
+                case 7 -> generateReport();
                 case 8 -> running = false;
             }
+        }
+
+    }
+
+    /// Generates a report and allows the user to display or export it
+    private void generateReport() {
+
+        // Retrieve all existing community items for the report
+        List<CommunityItem> communityItems = communityService.getCommunityItems();
+
+        // Generate the formatted report from the community items
+        String report = reportService.generateReport(communityItems);
+
+        System.out.println("\nChoose report option:");
+        System.out.println("1. Display report in console");
+        System.out.println("2. Export report to text file");
+
+        String reportChoice = scanner.nextLine();
+
+        // Handle the user's selected report option
+        switch (reportChoice) {
+            case "1" -> System.out.println(report);
+            case "2" -> reportService.exportReport(report);
+            default -> System.out.println("Invalid report option. Please choose 1 or 2.");
         }
 
     }

@@ -35,4 +35,16 @@ public class Contact extends CommunityItem{
     public String getAddress(){
         return address;
     }
+
+    /// Returns the contact details in a readable format
+    @Override
+    public String toString() {
+        return "ID: " + getId()
+                + "\nTitle: " + getTitle()
+                + "\nDescription: " + getDescription()
+                + "\nName: " + contactName
+                + "\nPhone: " + phoneNumber
+                + "\nEmail: " + email
+                + "\nAddress: " + address;
+    }
 }

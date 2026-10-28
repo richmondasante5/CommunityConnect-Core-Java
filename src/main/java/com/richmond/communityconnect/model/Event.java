@@ -36,4 +36,16 @@ public class Event extends CommunityItem{
     public LocalTime getEventEndTime() {
         return eventEndTime;
     }
+
+    /// Returns the event details in a readable format
+    @Override
+    public String toString() {
+        return "ID: " + getId()
+                + "\nTitle: " + getTitle()
+                + "\nDescription: " + getDescription()
+                + "\nLocation: " + eventLocation
+                + "\nDate: " + eventDate
+                + "\nStart Time: " + eventStartTime
+                + "\nEnd Time: " + eventEndTime;
+    }
 }

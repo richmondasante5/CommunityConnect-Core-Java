@@ -16,4 +16,13 @@ public class WasteSchedule extends CommunityItem{
     public LocalDate getCollectionDate() {
         return collectionDate;
     }
+
+    /// Returns the waste schedule details in a readable format
+    @Override
+    public String toString() {
+        return "ID: " + getId()
+                + "\nTitle: " + getTitle()
+                + "\nDescription: " + getDescription()
+                + "\nCollection Date: " + collectionDate;
+    }
 }
