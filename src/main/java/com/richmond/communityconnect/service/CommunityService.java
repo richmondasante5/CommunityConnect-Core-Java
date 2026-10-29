@@ -18,6 +18,7 @@ public class CommunityService {
 
     /// Returning all community items
     public List<CommunityItem> getCommunityItems() {
+
         return communityItems;
     }
 
@@ -29,7 +30,6 @@ public class CommunityService {
 
             //checking if the item contains the keyword
             if (communityItem.getTitle().toLowerCase().contains(keyword.toLowerCase()) || communityItem.getDescription().toLowerCase().contains(keyword.toLowerCase())) {
-                searchResults.add(communityItem);
 
                 // Add the matching item to the search results
                 searchResults.add(communityItem);

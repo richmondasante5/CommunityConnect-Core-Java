@@ -22,7 +22,17 @@ import java.lang.reflect.Type;
 public class JsonCommunityRepository implements CommunityRepository {
 
     private Gson communityGsonData = new GsonBuilder().registerTypeAdapter(LocalDate.class, new LocalDateAdapter()).registerTypeAdapter(LocalTime.class, new LocalTimeAdapter()).create(); // Gson object for converting Java objects to and from JSON
-    private String filePath = "community-data.json"; // file where community items are saved
+    private String filePath;
+
+    /// Default constructor used by the actual application
+    public JsonCommunityRepository() {
+        this.filePath = "community-data.json";
+    }
+
+    /// Constructor used when a different file path is needed, such as during testing
+    public JsonCommunityRepository(String filePath) {
+        this.filePath = filePath;
+    }
 
     @Override
     public void saveCommunityItems(List<CommunityItem> communityItems) {
@@ -99,12 +109,16 @@ public class JsonCommunityRepository implements CommunityRepository {
                     }
                 }
             }
-            // Return an empty list when no saved data exists yet
+
         } catch (FileNotFoundException e) {
+
+            // Return an empty list when no saved data exists yet
             return new ArrayList<>();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
         return communityItems;
     }
 
