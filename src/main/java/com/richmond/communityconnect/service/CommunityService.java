@@ -11,19 +11,17 @@ public class CommunityService {
         this.communityItems = communityItems;
     }
 
-    ///the logics for performing various operations of the app: help us add items, view items, sort items, etc
-
-    ///adding a community item we receive to the items list
+    /// adding a community item we receive to the items list
     public void addCommunityItem(CommunityItem communityItem) {
         communityItems.add(communityItem);
     }
 
-    // Returning all community items
+    /// Returning all community items
     public List<CommunityItem> getCommunityItems() {
         return communityItems;
     }
 
-    ///searching community items
+    /// searching community items
     public List<CommunityItem> searchCommunityItems(String keyword) {
         List<CommunityItem> searchResults = new ArrayList<>(); //only items matching the keyword are displayed
 
@@ -40,7 +38,7 @@ public class CommunityService {
         return searchResults;
     }
 
-    //searching a specific communityItem by its ID
+    /// searching a specific communityItem by its ID
     public CommunityItem getCommunityItemById(long id) {
 
         for (CommunityItem communityItem : communityItems) {
@@ -97,9 +95,9 @@ public class CommunityService {
             //check of the item is instance of Community Item and matches the item category arg
             if (communityItem instanceof Announcement && itemCategoryName.equalsIgnoreCase("Announcement")) {
                 communityItemList.add(communityItem);
-            }else if (communityItem instanceof Contact && itemCategoryName.equalsIgnoreCase("Contact")) {
+            } else if (communityItem instanceof Contact && itemCategoryName.equalsIgnoreCase("Contact")) {
                 communityItemList.add(communityItem);
-            }else if (communityItem instanceof Event && itemCategoryName.equalsIgnoreCase("Event")) {
+            } else if (communityItem instanceof Event && itemCategoryName.equalsIgnoreCase("Event")) {
                 communityItemList.add(communityItem);
             } else if (communityItem instanceof WasteSchedule && itemCategoryName.equalsIgnoreCase("WasteSchedule")) {
                 communityItemList.add(communityItem);
@@ -130,8 +128,6 @@ public class CommunityService {
 
         return highestId + 1;
     }
-
-
 
 
 }

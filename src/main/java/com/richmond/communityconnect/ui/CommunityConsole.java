@@ -8,6 +8,7 @@ import com.richmond.communityconnect.service.ReportService;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -70,7 +71,7 @@ public class CommunityConsole {
                 case 5 -> removeItem();
                 case 6 -> viewAlertsAndReminders();
                 case 7 -> generateReport();
-                case 8 ->{ //System.out.println("Saving " + communityService.getCommunityItems().size() + " items");
+                case 8 -> { //System.out.println("Saving " + communityService.getCommunityItems().size() + " items");
                     jsonCommunityRepository.saveCommunityItems(communityService.getCommunityItems());
                     running = false;
                 }
@@ -131,7 +132,7 @@ public class CommunityConsole {
 
         // Display a message when there are no current alerts
         if (!alertFound) {
-            System.out.println("No alerts or reminders available.");
+            System.out.println("\nNo alerts or reminders available.");
         }
     }
 
@@ -139,13 +140,13 @@ public class CommunityConsole {
     private void removeItem() {
 
         // Collect the ID of the community item the user wants to remove
-        String idInput = readRequiredInput("Enter the ID of the item you want to remove: ");
+        String idInput = readRequiredInput("\nEnter the ID of the item you want to remove: ");
 
         long itemId;
         try {
             itemId = Long.parseLong(idInput);
         } catch (NumberFormatException e) {
-            System.out.println("Invalid ID. Please enter a valid number.");
+            System.out.println("\nInvalid ID. Please enter a valid number.");
             return;
         }
 
@@ -153,15 +154,15 @@ public class CommunityConsole {
         CommunityItem existingItem = communityService.getCommunityItemById(itemId);
 
         if (existingItem == null) {
-            System.out.println("Community item not found.");
+            System.out.println("\nCommunity item not found.");
             return;
         }
 
         // Confirm the removal before deleting the item
-        String confirmation = readRequiredInput("Are you sure you want to remove this item? (Y/N): ");
+        String confirmation = readRequiredInput("\nAre you sure you want to remove this item? (Y/N): ");
 
         if (!confirmation.equalsIgnoreCase("Y")) {
-            System.out.println("Removal cancelled.");
+            System.out.println("\nRemoval cancelled.");
             return;
         }
 
@@ -175,13 +176,13 @@ public class CommunityConsole {
     private void editItem() {
 
         // Collect the ID of the community item the user wants to edit
-        String idInput = readRequiredInput("Enter the ID of the item you want to edit: ");
+        String idInput = readRequiredInput("\nEnter the ID of the item you want to edit: ");
 
         long itemId;
         try {
             itemId = Long.parseLong(idInput);
         } catch (NumberFormatException e) {
-            System.out.println("Invalid ID. Please enter a valid number.");
+            System.out.println("\nInvalid ID. Please enter a valid number.");
             return;
         }
 
@@ -189,7 +190,7 @@ public class CommunityConsole {
         CommunityItem existingItem = communityService.getCommunityItemById(itemId);
 
         if (existingItem == null) {
-            System.out.println("Community item not found.");
+            System.out.println("\nCommunity item not found.");
             return;
         }
 
@@ -197,24 +198,33 @@ public class CommunityConsole {
         String newTitle = readRequiredInput("Enter the new title: ");
         String newDescription = readRequiredInput("Enter the new description: ");
 
-        // Update the community item
-        communityService.editCommunityItemById(itemId, newTitle, newDescription);
+        //prompt user on changes
+        System.out.print("\nDo you want to save changes? Y/N: ");
+        String input =scanner.nextLine().trim();
 
-        System.out.println("Community item updated successfully.");
+        if(input.equalsIgnoreCase("Y")){
+            // Update the community item
+            communityService.editCommunityItemById(itemId, newTitle, newDescription);
+            jsonCommunityRepository.saveCommunityItems(communityService.getCommunityItems()); //persist data immediately
+            System.out.println("\nCommunity item updated successfully.");
+        }else {
+            return;
+        }
+
     }
 
     /// Searching item
     private void searchItems() {
 
         // Collect and validate the keyword used to search community items
-        String keyword = readRequiredInput("Enter a keyword to search: ");
+        String keyword = readRequiredInput("\nEnter a keyword to search: ");
 
         // Search for community items that contain the entered keyword
         List<CommunityItem> searchResults = communityService.searchCommunityItems(keyword);
 
         // Stop if no matching community items are found
         if (searchResults.isEmpty()) {
-            System.out.println("No matching community items found.");
+            System.out.println("\nNo matching community items found.");
             return;
         }
 
@@ -262,6 +272,7 @@ public class CommunityConsole {
 
                 // Temporary check to confirm the item was added to the list
                 System.out.println("Items currently stored: " + communityService.getCommunityItems().size());
+                jsonCommunityRepository.saveCommunityItems(communityService.getCommunityItems()); //persist data immediately
 
                 System.out.println("\nAnnouncement added successfully.");
             }
@@ -290,9 +301,7 @@ public class CommunityConsole {
 
                 // Add the contact to the community items list
                 communityService.addCommunityItem(contact);
-
-                // Temporary check to confirm the item was added to the list
-                System.out.println("Items currently stored: " + communityService.getCommunityItems().size());
+                jsonCommunityRepository.saveCommunityItems(communityService.getCommunityItems()); //persist data immediately
 
                 System.out.println("\nContact added successfully.");
             }
@@ -303,18 +312,9 @@ public class CommunityConsole {
                 String title = readRequiredInput("Enter event title: ");
                 String description = readRequiredInput("Enter event description: ");
                 String eventLocation = readRequiredInput("Enter event location: ");
-
-                LocalDate eventDate = LocalDate.parse(
-                        readRequiredInput("Enter event date (yyyy-MM-dd): ")
-                );
-
-                LocalTime eventStartTime = LocalTime.parse(
-                        readRequiredInput("Enter start time (HH:mm): ")
-                );
-
-                LocalTime eventEndTime = LocalTime.parse(
-                        readRequiredInput("Enter end time (HH:mm): ")
-                );
+                LocalDate eventDate = readValidDate("Enter event date (yyyy-MM-dd): ");
+                LocalTime eventStartTime = readValidTime("Enter start time (HH:mm): ");
+                LocalTime eventEndTime = readValidTime("Enter end time (HH:mm): ");
 
                 // Create and add the event
                 Event event = new Event(
@@ -328,8 +328,7 @@ public class CommunityConsole {
                 );
 
                 communityService.addCommunityItem(event);
-                // Temporary check to confirm the item was added to the list
-                System.out.println("Items currently stored: " + communityService.getCommunityItems().size());
+                jsonCommunityRepository.saveCommunityItems(communityService.getCommunityItems()); //persist data immediately
 
                 System.out.println("\nEvent added successfully.");
             }
@@ -348,15 +347,37 @@ public class CommunityConsole {
                 WasteSchedule wasteSchedule = new WasteSchedule(itemId, title, description, collectionDate);
 
                 communityService.addCommunityItem(wasteSchedule);
-
-                // Temporary check to confirm the item was added to the list
-                System.out.println("Items currently stored: " + communityService.getCommunityItems().size());
+                jsonCommunityRepository.saveCommunityItems(communityService.getCommunityItems()); //persist data immediately
 
                 System.out.println("Waste schedule added successfully.");
             }
             default -> System.out.println("Invalid item type. Please choose an option from 1 to 4.");
         }
 
+    }
+
+    /// Reads a time and keeps prompting until a valid time is entered
+    private LocalTime readValidTime(String prompt) {
+        while (true) {
+            try {
+                String input = readRequiredInput(prompt);
+                return LocalTime.parse(input);
+            } catch (DateTimeParseException e) {
+                System.out.println("\nInvalid time. Please use the format HH:mm.");
+            }
+        }
+    }
+
+    /// Reads a date and keeps prompting until a valid date is entered
+    private LocalDate readValidDate(String prompt) {
+        while (true) {//creating a loop that runs until date is returned
+            try {
+                String input = readRequiredInput(prompt); //readRequiredInput method checks for empty date entry
+                return LocalDate.parse(input);
+            } catch (DateTimeParseException e) {
+                System.out.println("\nInvalid date. Please use the format yyyy-MM-dd.");
+            }
+        }
     }
 
     /// Reads required text input and keeps prompting until a valid value is entered
@@ -369,7 +390,7 @@ public class CommunityConsole {
             validatedInput = scanner.nextLine().trim();
 
             if (validatedInput.isEmpty()) {
-                System.out.println("This field is required. Please try again.");
+                System.out.println("\nThis field is required. Please try again.");
             }
 
         } while (validatedInput.isEmpty());

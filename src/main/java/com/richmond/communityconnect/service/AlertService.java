@@ -29,15 +29,15 @@ public class AlertService {
             );
             //display this message on the event day
         } else if (daysLeft == 0) {
-            return (event.getTitle() + " is happening today\n" +
+            return ("\n" + event.getTitle() + " is happening today\n" +
                     event.getDescription() + "\n" +
                     "Date: " + event.getEventDate() + "\n" +
                     "Venue: " + event.getEventLocation() + "\n" +
                     "Program starts at " + event.getEventStartTime() + "\n" +
-                    " Program ends at " + event.getEventEndTime() + "\n"
+                    "Program ends at " + event.getEventEndTime() + "\n"
             );
         } else {
-            return (event.getTitle() + " has expired!");//for a past event
+            return ("\n" + event.getTitle() + " has expired!");//for a past event
         }
     }
 
@@ -49,10 +49,10 @@ public class AlertService {
 
         //displaying days left for garbage collection
         if (daysLeft > 0) {
-            return (daysLeft + " days remaining for garbage collection");
+            return ("\n" + daysLeft + " days remaining for garbage collection");
             //display this message on the collection day
         } else if (daysLeft == 0) {
-            return ("Reminder: garbage collection is today");
+            return ("\nReminder: garbage collection is today");
         }
         return null;
     }
