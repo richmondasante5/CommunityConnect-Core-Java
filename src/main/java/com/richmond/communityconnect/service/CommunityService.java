@@ -11,9 +11,9 @@ public class CommunityService {
         this.communityItems = communityItems;
     }
 
-    //the logics for performing various operations of the app: help us add items, view items, sort items, etc
+    ///the logics for performing various operations of the app: help us add items, view items, sort items, etc
 
-    //adding a community item we receive to the items list
+    ///adding a community item we receive to the items list
     public void addCommunityItem(CommunityItem communityItem) {
         communityItems.add(communityItem);
     }
@@ -80,10 +80,8 @@ public class CommunityService {
                 //edit title and description if ID exist
                 communityItem.setTitle(title);
                 communityItem.setDescription(description);
-
                 return communityItem;
             }
-            return null;
         }
         return null;
     }
@@ -97,16 +95,14 @@ public class CommunityService {
         for (CommunityItem communityItem : communityItems) {
 
             //check of the item is instance of Community Item and matches the item category arg
-            if (communityItem instanceof Event && itemCategoryName.equalsIgnoreCase("Event")) {
+            if (communityItem instanceof Announcement && itemCategoryName.equalsIgnoreCase("Announcement")) {
                 communityItemList.add(communityItem);
-            } else if (communityItem instanceof Contact && itemCategoryName.equalsIgnoreCase("Contact")) {
+            }else if (communityItem instanceof Contact && itemCategoryName.equalsIgnoreCase("Contact")) {
                 communityItemList.add(communityItem);
-            } else if (communityItem instanceof Announcement && itemCategoryName.equalsIgnoreCase("Announcement")) {
+            }else if (communityItem instanceof Event && itemCategoryName.equalsIgnoreCase("Event")) {
                 communityItemList.add(communityItem);
             } else if (communityItem instanceof WasteSchedule && itemCategoryName.equalsIgnoreCase("WasteSchedule")) {
                 communityItemList.add(communityItem);
-            } else {
-                System.out.println("Item cat not found!");
             }
 
             // Sorts Events by date and other categories alphabetically by title
@@ -115,12 +111,9 @@ public class CommunityService {
             } else {
                 communityItemList.sort(Comparator.comparing(CommunityItem::getTitle));
             }
-
-
-            return communityItemList;
         }
+        return communityItemList;
 
-        return communityItems;
     }
 
     /// Generate a unique ID for a new community item

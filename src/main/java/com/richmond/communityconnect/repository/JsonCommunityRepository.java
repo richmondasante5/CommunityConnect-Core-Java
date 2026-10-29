@@ -21,10 +21,7 @@ import java.lang.reflect.Type;
 
 public class JsonCommunityRepository implements CommunityRepository {
 
-    private Gson communityGsonData = new GsonBuilder()
-            .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
-            .registerTypeAdapter(LocalTime.class, new LocalTimeAdapter())
-            .create(); // Gson object for converting Java objects to and from JSON
+    private Gson communityGsonData = new GsonBuilder().registerTypeAdapter(LocalDate.class, new LocalDateAdapter()).registerTypeAdapter(LocalTime.class, new LocalTimeAdapter()).create(); // Gson object for converting Java objects to and from JSON
     private String filePath = "community-data.json"; // file where community items are saved
 
     @Override
@@ -70,8 +67,7 @@ public class JsonCommunityRepository implements CommunityRepository {
         try (FileReader reader = new FileReader(filePath)) {
 
             // Read the saved JSON as a list of stored community items
-            Type storedItemListType = new TypeToken<List<StoredCommunityItem>>() {
-            }.getType();
+            Type storedItemListType = new TypeToken<List<StoredCommunityItem>>() {}.getType();
 
             List<StoredCommunityItem> storedCommunityItems = communityGsonData.fromJson(reader, storedItemListType);
             if (storedCommunityItems == null) {

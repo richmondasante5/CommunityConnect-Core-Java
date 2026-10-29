@@ -31,7 +31,7 @@ public class ReportService {
         // Write the generated report to the new text file
         try (FileWriter writer = new FileWriter(reportFile)) {
             writer.write(report);
-            System.out.println("Report exported successfully to " + textReport);
+            System.out.println("\nReport exported successfully to " + textReport);
 
         } catch (IOException e) {
             System.out.println("Error exporting report: " + e.getMessage());
@@ -41,23 +41,25 @@ public class ReportService {
     /// Generates a readable report from all community items
     public String generateReport(List<CommunityItem> communityItems) {
         StringBuilder report = new StringBuilder();
-        report.append("=== COMMUNITY CONNECT REPORT ===\n");
+        report.append("\n=== COMMUNITY CONNECT REPORT ===\n");
 
         // Loop through all community items and add each item to the report
         for(CommunityItem communityItem: communityItems){
 
             // Identify the item type and add its details to the report
             if(communityItem instanceof Announcement announcement){
-                report.append("Announcement\n------------------------\n").append(announcement).append("\n");;
+                report.append("\nAnnouncement\n------------------------\n").append(announcement).append("\n");;
             }else if(communityItem instanceof Contact contact){
-                report.append("Contact\n------------------------\n").append(contact).append("\n");;
+                report.append("\nContact\n------------------------\n").append(contact).append("\n");;
             }else if(communityItem instanceof Event event){
-                report.append("Event\n------------------------\n").append(event).append("\n");;
+                report.append("\nEvent\n------------------------\n").append(event).append("\n");;
             }else if(communityItem instanceof WasteSchedule wasteSchedule){
-                report.append("WasteSchedule\n------------------------\n").append(wasteSchedule).append("\n");;
+                report.append("\nWasteSchedule\n------------------------\n").append(wasteSchedule).append("\n");;
             }
         }
         return report.toString();
     }
+
+    
 
 }

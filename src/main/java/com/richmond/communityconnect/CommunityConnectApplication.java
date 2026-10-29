@@ -12,13 +12,13 @@ import java.util.List;
 public class CommunityConnectApplication {
 
     public static void main(String[] args) {
-        JsonCommunityRepository repository = new JsonCommunityRepository();
-        List<CommunityItem> communityItems = repository.loadCommunityItems();
+        JsonCommunityRepository jsonCommunityRepository = new JsonCommunityRepository();
+        List<CommunityItem> communityItems = jsonCommunityRepository.loadCommunityItems();
         CommunityService communityService = new CommunityService(communityItems);
         AlertService alertService = new AlertService();
         ReportService reportService = new ReportService();
 
-        CommunityConsole communityConsole = new CommunityConsole(communityService, alertService, repository, reportService);
+        CommunityConsole communityConsole = new CommunityConsole(communityService, alertService, jsonCommunityRepository, reportService);
 
         communityConsole.start();
 

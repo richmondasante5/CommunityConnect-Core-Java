@@ -14,16 +14,16 @@ import java.util.Scanner;
 public class CommunityConsole {
 
     // Services and repository used by the console application
-    private CommunityService communityService;
-    private AlertService alertService;
-    private JsonCommunityRepository repository;
-    private ReportService reportService;
-    private Scanner scanner;
+    private final CommunityService communityService;
+    private final AlertService alertService;
+    private final JsonCommunityRepository jsonCommunityRepository;
+    private final ReportService reportService;
+    private final Scanner scanner;
 
-    public CommunityConsole(CommunityService communityService, AlertService alertService, JsonCommunityRepository repository, ReportService reportService) {
+    public CommunityConsole(CommunityService communityService, AlertService alertService, JsonCommunityRepository jsonCommunityRepository, ReportService reportService) {
         this.communityService = communityService;
         this.alertService = alertService;
-        this.repository = repository;
+        this.jsonCommunityRepository = jsonCommunityRepository;
         this.reportService = reportService;
         this.scanner = new Scanner(System.in);
     }
@@ -70,7 +70,10 @@ public class CommunityConsole {
                 case 5 -> removeItem();
                 case 6 -> viewAlertsAndReminders();
                 case 7 -> generateReport();
-                case 8 -> running = false;
+                case 8 ->{ //System.out.println("Saving " + communityService.getCommunityItems().size() + " items");
+                    jsonCommunityRepository.saveCommunityItems(communityService.getCommunityItems());
+                    running = false;
+                }
             }
         }
 
@@ -165,7 +168,7 @@ public class CommunityConsole {
         // Remove the selected community item
         communityService.deleteCommunityItemById(itemId);
 
-        System.out.println("Community item removed successfully.");
+        System.out.println("\nCommunity item removed successfully.");
     }
 
     /// Edits the title and description of an existing community item using its ID
@@ -200,7 +203,7 @@ public class CommunityConsole {
         System.out.println("Community item updated successfully.");
     }
 
-    ///Searching item
+    /// Searching item
     private void searchItems() {
 
         // Collect and validate the keyword used to search community items
@@ -221,7 +224,7 @@ public class CommunityConsole {
         }
     }
 
-    ///adding community item
+    /// adding community item
     private void addCommunityItem() {
         System.out.println("Choose an item type: ");
         System.out.println("1. Announcement");
@@ -229,10 +232,10 @@ public class CommunityConsole {
         System.out.println("3. Event");
         System.out.println("4. Waste Schedule");
 
-        String itemCategory=scanner.nextLine();
+        String itemCategory = scanner.nextLine();
 
         //verifying selection using switch statement
-        switch (itemCategory){
+        switch (itemCategory) {
 
             case "1" -> {
                 // Generate a unique ID and collect required announcement details
@@ -257,7 +260,10 @@ public class CommunityConsole {
 
                 communityService.addCommunityItem(announcement);
 
-                System.out.println("Announcement added successfully.");
+                // Temporary check to confirm the item was added to the list
+                System.out.println("Items currently stored: " + communityService.getCommunityItems().size());
+
+                System.out.println("\nAnnouncement added successfully.");
             }
 
             case "2" -> {
@@ -282,9 +288,13 @@ public class CommunityConsole {
                         address
                 );
 
+                // Add the contact to the community items list
                 communityService.addCommunityItem(contact);
 
-                System.out.println("Contact added successfully.");
+                // Temporary check to confirm the item was added to the list
+                System.out.println("Items currently stored: " + communityService.getCommunityItems().size());
+
+                System.out.println("\nContact added successfully.");
             }
             case "3" -> {
                 // Generate a unique ID and collect required event details
@@ -318,8 +328,10 @@ public class CommunityConsole {
                 );
 
                 communityService.addCommunityItem(event);
+                // Temporary check to confirm the item was added to the list
+                System.out.println("Items currently stored: " + communityService.getCommunityItems().size());
 
-                System.out.println("Event added successfully.");
+                System.out.println("\nEvent added successfully.");
             }
             case "4" -> {
                 // Generate a unique ID and collect required waste schedule details
@@ -334,7 +346,11 @@ public class CommunityConsole {
 
                 // Create and add the waste schedule
                 WasteSchedule wasteSchedule = new WasteSchedule(itemId, title, description, collectionDate);
+
                 communityService.addCommunityItem(wasteSchedule);
+
+                // Temporary check to confirm the item was added to the list
+                System.out.println("Items currently stored: " + communityService.getCommunityItems().size());
 
                 System.out.println("Waste schedule added successfully.");
             }
@@ -361,11 +377,12 @@ public class CommunityConsole {
         return validatedInput;
     }
 
-    ///View item by category-> case 2 from main menu
+    /// View item by category-> case 2 from main menu
     private void viewItemsByCategory() {
 
         // Display the available community item categories
         System.out.println("\nChoose a category:");
+
         System.out.println("1. Announcement");
         System.out.println("2. Contact");
         System.out.println("3. Event");
@@ -391,7 +408,7 @@ public class CommunityConsole {
 
         // Stop if there are no items available in the selected category
         if (items.isEmpty()) {
-            System.out.println("No items found in this category.");
+            System.out.println("\nNo items found in this category.");
             return;
         }
 
