@@ -1,4 +1,4 @@
-package service;
+package repository;
 
 import com.richmond.communityconnect.model.CommunityItem;
 import com.richmond.communityconnect.model.Contact;
