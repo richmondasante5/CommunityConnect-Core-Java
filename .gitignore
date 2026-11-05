@@ -34,3 +34,6 @@ build/
 
 ### CommunityConnect runtime data ###
 community-data.json
+### CommunityConnect runtime data ###
+community-data.json
+community-report-*.txt
