@@ -83,7 +83,7 @@ public class CommunityConsole {
 
     }
 
-    /// Generates a report and allows the user to display or export it
+    /// Generates a report and allows the user to display or export it: case 7 from main menu
     private void generateReport() {
 
         // Retrieve all existing community items for the report
@@ -107,7 +107,7 @@ public class CommunityConsole {
 
     }
 
-    /// Displays alerts and reminders for events and waste collection schedules
+    /// Displays alerts and reminders for events and waste collection schedules: case 6 from main menu
     private void viewAlertsAndReminders() {
 
         // Retrieve all existing community items
@@ -139,7 +139,7 @@ public class CommunityConsole {
         }
     }
 
-    /// Removes an existing community item using its ID after user confirmation
+    /// Removes an existing community item using its ID after user confirmation: case 5 from main menu
     private void removeItem() {
 
         // Collect the ID of the community item the user wants to remove
@@ -374,6 +374,7 @@ public class CommunityConsole {
         System.out.println("4. Waste Schedule");
 
         int categoryChoice = scanner.nextInt();
+        scanner.nextLine(); // Clear leftover newline
         String category;
 
         // Convert the user's menu choice into the category used by the service
@@ -444,4 +445,5 @@ public class CommunityConsole {
             }
         }
     }
+
 }

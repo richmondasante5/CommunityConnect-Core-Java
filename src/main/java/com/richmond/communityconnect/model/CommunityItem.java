@@ -15,6 +15,7 @@ public abstract class CommunityItem {
 
     //getter methods to access private fields
     public long getId(){
+
         return id;
     }
     public String getTitle(){

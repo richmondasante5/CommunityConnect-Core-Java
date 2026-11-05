@@ -23,4 +23,5 @@ public class StoredCommunityItem {
     public JsonElement getData() {
         return data;
     }
+
 }

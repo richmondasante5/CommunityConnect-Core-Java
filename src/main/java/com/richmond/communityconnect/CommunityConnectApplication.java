@@ -12,6 +12,7 @@ import java.util.List;
 public class CommunityConnectApplication {
 
     public static void main(String[] args) {
+
         JsonCommunityRepository jsonCommunityRepository = new JsonCommunityRepository();
         List<CommunityItem> communityItems = jsonCommunityRepository.loadCommunityItems();
         CommunityService communityService = new CommunityService(communityItems);

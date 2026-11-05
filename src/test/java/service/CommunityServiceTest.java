@@ -14,6 +14,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class CommunityServiceTest {
+
     // The CommunityService object that will be tested
     private CommunityService communityServiceTest;
 

@@ -70,8 +70,7 @@ public class JsonCommunityRepositoryTest {
         repositoryTest.saveCommunityItems(communityItems);
 
         // Load the saved items back from the test JSON file
-        List<CommunityItem> loadedItems =
-                repositoryTest.loadCommunityItems();
+        List<CommunityItem> loadedItems = repositoryTest.loadCommunityItems();
 
 
         // Assert - verify that one item was loaded
