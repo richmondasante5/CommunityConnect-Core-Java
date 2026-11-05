@@ -13,6 +13,7 @@ public class CommunityService {
 
     /// adding a community item we receive to the items list
     public void addCommunityItem(CommunityItem communityItem) {
+
         communityItems.add(communityItem);
     }
 
@@ -29,7 +30,8 @@ public class CommunityService {
         for (CommunityItem communityItem : communityItems) {
 
             //checking if the item contains the keyword
-            if (communityItem.getTitle().toLowerCase().contains(keyword.toLowerCase()) || communityItem.getDescription().toLowerCase().contains(keyword.toLowerCase())) {
+            if (communityItem.getTitle().toLowerCase().contains(keyword.toLowerCase()) ||
+                    communityItem.getDescription().toLowerCase().contains(keyword.toLowerCase())) {
 
                 // Add the matching item to the search results
                 searchResults.add(communityItem);
@@ -50,7 +52,7 @@ public class CommunityService {
         return null;
     }
 
-    /// removing or deleting community items
+    /// removing or deleting community items by id
     public CommunityItem deleteCommunityItemById(long id) {
 
         //looping through the list to find the ID; Iterator is the best for looping and deleting at the same time
@@ -58,7 +60,6 @@ public class CommunityService {
 
         while (iterator.hasNext()) {
             CommunityItem communityItem = iterator.next();
-
             if (communityItem.getId() == id) {
                 // remove/delete the current item
                 iterator.remove();
@@ -68,13 +69,12 @@ public class CommunityService {
         return null;
     }
 
-    /// Edit community items
+    /// Edit community item by id
     public CommunityItem editCommunityItemById(long id, String title, String description) {
 
         //checking if the item ID exist in the list using for loop
         for (CommunityItem communityItem : communityItems) {
             if (communityItem.getId() == id) {
-
                 //edit title and description if ID exist
                 communityItem.setTitle(title);
                 communityItem.setDescription(description);
@@ -87,7 +87,7 @@ public class CommunityService {
     /// viewing item by category
     public List<CommunityItem> viewItemByCategory(String itemCategoryName) {
 
-        List<CommunityItem> communityItemList = new ArrayList<>();//list holding empty list of community items
+        List<CommunityItem> communityItemList = new ArrayList<>();// empty list of community items
 
         //checking community item in community items list
         for (CommunityItem communityItem : communityItems) {

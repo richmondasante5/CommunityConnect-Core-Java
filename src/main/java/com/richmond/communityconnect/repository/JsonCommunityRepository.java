@@ -21,15 +21,17 @@ import java.lang.reflect.Type;
 
 public class JsonCommunityRepository implements CommunityRepository {
 
-    private Gson communityGsonData = new GsonBuilder().registerTypeAdapter(LocalDate.class, new LocalDateAdapter()).registerTypeAdapter(LocalTime.class, new LocalTimeAdapter()).create(); // Gson object for converting Java objects to and from JSON
-    private String filePath;
+    //custom date and time for serialization and deserialization
+    private Gson communityGsonData = new GsonBuilder().registerTypeAdapter(LocalDate.class, new LocalDateAdapter()).
+            registerTypeAdapter(LocalTime.class, new LocalTimeAdapter()).create(); // Gson object for converting Java objects to and from JSON
+    private String filePath; //variable for storing the name of the JSON file
 
     /// Default constructor used by the actual application
     public JsonCommunityRepository() {
         this.filePath = "community-data.json";
     }
 
-    /// Constructor used when a different file path is needed, such as during testing
+    /// Constructor for unit testing
     public JsonCommunityRepository(String filePath) {
         this.filePath = filePath;
     }
@@ -43,7 +45,7 @@ public class JsonCommunityRepository implements CommunityRepository {
         for (CommunityItem communityItem : communityItems) {
 
             //converting the current community item java object into JSON data and store it
-            JsonElement itemData = communityGsonData.toJsonTree(communityItem);
+            JsonElement itemData = communityGsonData.toJsonTree(communityItem); //itemData holds the converted item
 
             if (communityItem instanceof Announcement) {
                 storedCommunityItems.add(new StoredCommunityItem("Announcement", itemData));
@@ -77,7 +79,8 @@ public class JsonCommunityRepository implements CommunityRepository {
         try (FileReader reader = new FileReader(filePath)) {
 
             // Read the saved JSON as a list of stored community items
-            Type storedItemListType = new TypeToken<List<StoredCommunityItem>>() {}.getType();
+            Type storedItemListType = new TypeToken<List<StoredCommunityItem>>() {
+            }.getType();
 
             List<StoredCommunityItem> storedCommunityItems = communityGsonData.fromJson(reader, storedItemListType);
             if (storedCommunityItems == null) {

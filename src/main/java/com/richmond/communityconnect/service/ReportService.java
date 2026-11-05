@@ -60,6 +60,4 @@ public class ReportService {
         return report.toString();
     }
 
-    
-
 }

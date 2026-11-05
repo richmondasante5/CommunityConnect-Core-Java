@@ -20,12 +20,12 @@ public class AlertService {
 
         // Creates an alert based on the days remaining
         if (daysLeft > 0) {
-            return (event.getTitle() + "\n" + daysLeft + " remaining" +
+            return ("\n" + event.getTitle() + "\n" + daysLeft + " days remaining!\n" +
                     event.getDescription() + "\n" +
                     "Date: " + event.getEventDate() + "\n" +
                     "Venue: " + event.getEventLocation() + "\n" +
                     "Program starts at " + event.getEventStartTime() + "\n" +
-                    " Program ends at " + event.getEventEndTime() + "\n"
+                    "Program ends at " + event.getEventEndTime()
             );
             //display this message on the event day
         } else if (daysLeft == 0) {

@@ -29,6 +29,7 @@ public class CommunityConsole {
         this.scanner = new Scanner(System.in);
     }
 
+    /// Displaying menu
     public void start() {
         boolean running = true;
 
@@ -44,6 +45,7 @@ public class CommunityConsole {
             System.out.println("7. Generate Report");
             System.out.println("8. Exit");
             System.out.print("Choose an option: ");
+
             String input = scanner.nextLine();
 
             // Validate that the user's input can be converted to a number
@@ -71,8 +73,9 @@ public class CommunityConsole {
                 case 5 -> removeItem();
                 case 6 -> viewAlertsAndReminders();
                 case 7 -> generateReport();
-                case 8 -> { //System.out.println("Saving " + communityService.getCommunityItems().size() + " items");
-                    jsonCommunityRepository.saveCommunityItems(communityService.getCommunityItems());
+                case 8 -> {
+                    jsonCommunityRepository.saveCommunityItems(communityService.getCommunityItems());//saves items automatically when user exits the app
+                    System.out.println("Exiting the application. Goodbye!");
                     running = false;
                 }
             }
@@ -172,7 +175,7 @@ public class CommunityConsole {
         System.out.println("\nCommunity item removed successfully.");
     }
 
-    /// Edits the title and description of an existing community item using its ID
+    /// Edits the title and description of an existing community item using its ID: case 4 from main menu
     private void editItem() {
 
         // Collect the ID of the community item the user wants to edit
@@ -200,20 +203,20 @@ public class CommunityConsole {
 
         //prompt user on changes
         System.out.print("\nDo you want to save changes? Y/N: ");
-        String input =scanner.nextLine().trim();
+        String input = scanner.nextLine().trim();
 
-        if(input.equalsIgnoreCase("Y")){
+        if (input.equalsIgnoreCase("Y")) {
             // Update the community item
             communityService.editCommunityItemById(itemId, newTitle, newDescription);
             jsonCommunityRepository.saveCommunityItems(communityService.getCommunityItems()); //persist data immediately
             System.out.println("\nCommunity item updated successfully.");
-        }else {
+        } else {
             return;
         }
 
     }
 
-    /// Searching item
+    /// Searching item: case 3 from main menu
     private void searchItems() {
 
         // Collect and validate the keyword used to search community items
@@ -236,7 +239,7 @@ public class CommunityConsole {
 
     /// adding community item
     private void addCommunityItem() {
-        System.out.println("Choose an item type: ");
+        System.out.println("\nChoose an item type: ");
         System.out.println("1. Announcement");
         System.out.println("2. Contact");
         System.out.println("3. Event");
@@ -247,6 +250,7 @@ public class CommunityConsole {
         //verifying selection using switch statement
         switch (itemCategory) {
 
+            ///adding announcement
             case "1" -> {
                 // Generate a unique ID and collect required announcement details
                 long itemId = communityService.generateId();
@@ -267,16 +271,13 @@ public class CommunityConsole {
 
                 // Create and add the announcement
                 Announcement announcement = new Announcement(itemId, title, description, datePosted, postedBy);
-
                 communityService.addCommunityItem(announcement);
-
-                // Temporary check to confirm the item was added to the list
-                System.out.println("Items currently stored: " + communityService.getCommunityItems().size());
                 jsonCommunityRepository.saveCommunityItems(communityService.getCommunityItems()); //persist data immediately
 
                 System.out.println("\nAnnouncement added successfully.");
             }
 
+            ///adding contact item
             case "2" -> {
                 // Generate a unique ID and collect required contact details
                 long itemId = communityService.generateId();
@@ -305,6 +306,8 @@ public class CommunityConsole {
 
                 System.out.println("\nContact added successfully.");
             }
+
+            ///adding event item
             case "3" -> {
                 // Generate a unique ID and collect required event details
                 long itemId = communityService.generateId();
@@ -332,6 +335,8 @@ public class CommunityConsole {
 
                 System.out.println("\nEvent added successfully.");
             }
+
+            ///adding waste schedule item
             case "4" -> {
                 // Generate a unique ID and collect required waste schedule details
                 long itemId = communityService.generateId();
@@ -341,7 +346,7 @@ public class CommunityConsole {
                         "by the roadside before 10:00 AM.";
 
                 // Collect and convert the collection date from text to LocalDate
-                LocalDate collectionDate = LocalDate.parse(readRequiredInput("Enter collection date (yyyy-MM-dd): "));
+                LocalDate collectionDate = readValidDate("Enter collection date (yyyy-MM-dd): ");
 
                 // Create and add the waste schedule
                 WasteSchedule wasteSchedule = new WasteSchedule(itemId, title, description, collectionDate);
@@ -354,6 +359,66 @@ public class CommunityConsole {
             default -> System.out.println("Invalid item type. Please choose an option from 1 to 4.");
         }
 
+    }
+
+
+    /// View item by category-> case 2 from main menu
+    private void viewItemsByCategory() {
+
+        // Display the available community item categories
+        System.out.println("\nChoose a category:");
+
+        System.out.println("1. Announcement");
+        System.out.println("2. Contact");
+        System.out.println("3. Event");
+        System.out.println("4. Waste Schedule");
+
+        int categoryChoice = scanner.nextInt();
+        String category;
+
+        // Convert the user's menu choice into the category used by the service
+        switch (categoryChoice) {
+            case 1 -> category = "Announcement";
+            case 2 -> category = "Contact";
+            case 3 -> category = "Event";
+            case 4 -> category = "WasteSchedule";
+            default -> {
+                System.out.println("Invalid category. Please choose an option from 1 to 4.");
+                return;
+            }
+        }
+
+        // Retrieve all community items belonging to the selected category
+        List<CommunityItem> items = communityService.viewItemByCategory(category);
+
+        // Stop if there are no items available in the selected category
+        if (items.isEmpty()) {
+            System.out.println("\nNo items found in this category.");
+            return;
+        }
+
+        // Display each item returned by the service
+        for (CommunityItem item : items) {
+            System.out.println(item);
+        }
+    }
+
+    /// Reads required text input and keeps prompting until a valid value is entered
+    private String readRequiredInput(String prompt) {
+        String validatedInput;
+
+        /// Ask at least once and repeat while the user enters an empty value
+        do {
+            System.out.print(prompt);//showing the prompt to the user
+            validatedInput = scanner.nextLine().trim();
+
+            if (validatedInput.isEmpty()) {
+                System.out.println("\nThis field is required. Please try again.");
+            }
+
+        } while (validatedInput.isEmpty());
+
+        return validatedInput;
     }
 
     /// Reads a time and keeps prompting until a valid time is entered
@@ -377,65 +442,6 @@ public class CommunityConsole {
             } catch (DateTimeParseException e) {
                 System.out.println("\nInvalid date. Please use the format yyyy-MM-dd.");
             }
-        }
-    }
-
-    /// Reads required text input and keeps prompting until a valid value is entered
-    private String readRequiredInput(String prompt) {
-        String validatedInput;
-
-        /// Ask at least once and repeat while the user enters an empty value
-        do {
-            System.out.print(prompt);
-            validatedInput = scanner.nextLine().trim();
-
-            if (validatedInput.isEmpty()) {
-                System.out.println("\nThis field is required. Please try again.");
-            }
-
-        } while (validatedInput.isEmpty());
-
-        return validatedInput;
-    }
-
-    /// View item by category-> case 2 from main menu
-    private void viewItemsByCategory() {
-
-        // Display the available community item categories
-        System.out.println("\nChoose a category:");
-
-        System.out.println("1. Announcement");
-        System.out.println("2. Contact");
-        System.out.println("3. Event");
-        System.out.println("4. Waste Schedule");
-
-        String categoryChoice = scanner.nextLine();
-        String category;
-
-        // Convert the user's menu choice into the category used by the service
-        switch (categoryChoice) {
-            case "1" -> category = "Announcement";
-            case "2" -> category = "Contact";
-            case "3" -> category = "Event";
-            case "4" -> category = "WasteSchedule";
-            default -> {
-                System.out.println("Invalid category. Please choose an option from 1 to 4.");
-                return;
-            }
-        }
-
-        // Retrieve all community items belonging to the selected category
-        List<CommunityItem> items = communityService.viewItemByCategory(category);
-
-        // Stop if there are no items available in the selected category
-        if (items.isEmpty()) {
-            System.out.println("\nNo items found in this category.");
-            return;
-        }
-
-        // Display each item returned by the service
-        for (CommunityItem item : items) {
-            System.out.println(item);
         }
     }
 }
